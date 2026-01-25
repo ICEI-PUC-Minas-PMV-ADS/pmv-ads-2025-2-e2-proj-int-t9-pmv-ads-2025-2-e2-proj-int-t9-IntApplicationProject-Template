@@ -1,0 +1,694 @@
+﻿@model IEnumerable<CriarGrupo.Models.Grupo>
+
+@using System.Security.Claims
+@{
+    int uid;
+    bool logged = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out uid);
+}
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@section HeadStyles {
+    <style>
+        #content{
+            margin-top: 50px !important;
+        }
+
+        #cards-section{
+            padding-bottom: 50px;
+        }
+
+        .formComponents{
+            width: 230px;
+            margin-left: 20px;
+            border-radius: 12px;
+            padding: 6px 12px 6px 12px;
+            height: 38px;
+        }
+
+        @@media(max-width: 1550px){
+            .formComponents {
+                width: 200px;
+                font-size: 15px;
+            }
+        }
+
+        @@media(max-width: 1380px){
+            .filtroData {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+
+            .formComponents {
+                width: 500px;
+                font-size: 15px;
+                margin-top: 20px;
+                margin-left: 0px;
+            }
+
+            .formComponents {
+                margin-top: 20px;
+            }
+
+            #nome{
+                margin-top: 0px;
+            }
+
+            #espera{
+                margin-top: 0px;
+                margin-bottom: 20px;
+            }
+
+            #btnSubmit{
+                text-align: center;
+                width: 500px;
+                margin-left: 0px !important;
+            }
+
+            .gruposFilter{
+                flex-direction: column;
+                align-items: flex-start !important;
+            }
+
+            #gruposParticipo{
+                width: 500px;
+                margin-bottom: 20px;
+                margin-left: 0px;
+                font-size: 15px !important;
+            }
+
+            #gruposDono{
+                width: 500px;
+                font-size: 15px !important;
+            }
+
+            #createGrupo{
+                width: 500px;
+                margin-left: 0px;
+                font-size: 15px !important;
+                padding-bottom: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .grupoFilterChild{
+                margin-left: 0px !important;
+            }
+
+            #content{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-top: 50px;
+                margin-left: 0px !important;
+            }
+
+            #changeText{
+                margin-left: 8px !important;
+            }
+
+            #changeSelect{
+                margin-left: 8px !important;
+            }
+        }
+
+        @@media (max-width: 575px){
+            .filtroData, #filtro{
+                width: 100% !important;
+            }
+
+            .formComponents {
+                width: 100% !important;
+            }
+
+            #modalidade-section{
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grupoFilterChild, #gruposParticipo, #gruposDono, #createGrupo, #btnSubmit {
+                width: 100% !important;
+            }
+
+            .gruposFilter > p{
+                width: 100%;
+            }
+
+            #content{
+                padding: 0px 20px 0px 20px !important;
+            }
+        }
+    </style>
+}
+
+<div style="margin-top: 30px">
+    <h1>Buscar Grupos</h1>
+
+    <p class="observacao">
+        Observação: se o grupo já estiver com todas as vagas preenchidas, mas você ainda quiser participar, clique no botão "Entrar na lista de espera". Assim, você será incluído na fila de espera e será convocado automaticamente quando uma nova vaga ficar disponível.
+    </p>
+</div>
+
+<div id="content" style="margin-left: 20px; margin-top: 30px">
+    <form style="display: flex; flex-direction: column; justify-content: center;" id="filtro" asp-controller="Grupos" asp-action="Filtro">
+        <div class="filtroData" style="display: flex">
+            @if (ViewData["Nome"] != null)
+            {
+                <input class="form-control formComponents" placeholder="Pesquisar nome" value="@ViewData["Nome"]" name="nome" id="nome" type="text" />
+            }
+            @if (ViewData["Nome"] == null)
+            {
+                <input class="form-control formComponents" placeholder="Pesquisar nome" name="nome" id="nome" type="text" />
+            }
+
+            @if (ViewData["Estado"] != null)
+            {
+                <select class="formComponents form-control" name="estado" id="estado" onchange="getCidades()">
+                    <option class="option-estado" value="Nenhum">Nenhum</option>
+                    <option class="option-estado" value="AC">Acre</option>
+                    <option class="option-estado" value="AL">Alagoas</option>
+                    <option class="option-estado" value="AP">Amapá</option>
+                    <option class="option-estado" value="AM">Amazonas</option>
+                    <option class="option-estado" value="BA">Bahia</option>
+                    <option class="option-estado" value="CE">Ceará</option>
+                    <option class="option-estado" value="DF">Distrito Federal</option>
+                    <option class="option-estado" value="ES">Espírito Santo</option>
+                    <option class="option-estado" value="GO">Goiás</option>
+                    <option class="option-estado" value="MA">Maranhão</option>
+                    <option class="option-estado" value="MT">Mato Grosso</option>
+                    <option class="option-estado" value="MS">Mato Grosso do Sul</option>
+                    <option class="option-estado" value="MG">Minas Gerais</option>
+                    <option class="option-estado" value="PA">Pará</option>
+                    <option class="option-estado" value="PB">Paraíba</option>
+                    <option class="option-estado" value="PR">Paraná</option>
+                    <option class="option-estado" value="PE">Pernambuco</option>
+                    <option class="option-estado" value="PI">Piauí</option>
+                    <option class="option-estado" value="RJ">Rio de Janeiro</option>
+                    <option class="option-estado" value="RN">Rio Grande do Norte</option>
+                    <option class="option-estado" value="RS">Rio Grande do Sul</option>
+                    <option class="option-estado" value="RO">Rondônia</option>
+                    <option class="option-estado" value="RR">Roraima</option>
+                    <option class="option-estado" value="SC">Santa Catarina</option>
+                    <option class="option-estado" value="SP">São Paulo</option>
+                    <option class="option-estado" value="SE">Sergipe</option>
+                    <option class="option-estado" value="TO">Tocantins</option>
+                </select>
+            }
+
+            @if (ViewData["Estado"] == null)
+            {
+                <select class="form-control formComponents" name="estado" id="estado" onchange="getCidades()">
+                    <option selected disabled hidden>Selecione um estado</option>
+                    <option value="Nenhum">Nenhum</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                </select>
+            }
+
+            <select name="cidade" class="form-control formComponents" disabled id="cidade">
+                <option disabled hidden selected value="">Selecione uma cidade</option>
+            </select>
+
+            <div id="modalidade-section">
+                @if (ViewData["Text"] != null)
+                {
+                    <input value="@Html.Raw(ViewData["Modalidade"])" class="form-control formComponents" placeholder="Pesquisar modalidade" name="modalidade" id="modalidade" type="text" />
+                    <div style="width: 100%">
+                        <p id="changeSelect" onclick="changeInput(event)" style="margin-left: 28px; color: #007bff; cursor: pointer">Voltar</p>
+                    </div>
+                }
+                @if(ViewData["Text"] == null)
+                {
+                    @Html.DropDownList("modalidade", (IEnumerable<SelectListItem>)ViewBag.Modalidades, new { @class = "form-control formComponents" })
+                    <div style="width: 100%">
+                        <p id="changeText" onclick="changeInput(event)" style="margin-left: 28px; color: #007bff; cursor: pointer">Não encontrou?</p>
+                    </div>
+                }
+            </div>
+
+            @if (ViewData["Espera"] == null)
+            {
+                <select id="espera" class="form-control formComponents" name="espera">
+                    <option hidden selected disabled>Tem lista de espera</option>
+                    <option value="Nenhum">Nenhum</option>
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+            }
+            @if (ViewData["Espera"] != null)
+            {
+                <select id="espera" class="form-control formComponents" name="espera">
+                    <option value="@Html.Raw(ViewData["Espera"])" hidden selected>@Html.Raw(ViewData["Espera"])</option>
+                    <option value="Nenhum">Nenhum</option>
+                    <option value="Sim">Sim</option>
+                    <option value="Não">Não</option>
+                </select>
+            }
+
+            @if (ViewData["GruposParticipo"] == null)
+            {
+                <input id="gruposParticipoInput" class="form-control visually-hidden" type="text" name="gruposParticipo" value="" />
+            }
+            @if (ViewData["GruposParticipo"] != null)
+            {
+                <input id="gruposParticipoInput" class="form-control visually-hidden" type="text" name="gruposParticipo" value="@Html.Raw(ViewData["GruposParticipo"])" />
+            }
+
+            @if (ViewData["GruposDono"] == null)
+            {
+                <input id="gruposDonoInput" class="form-control visually-hidden" type="text" name="gruposDono" value="" />
+            }
+            @if (ViewData["GruposDono"] != null)
+            {
+                <input id="gruposDonoInput" class="form-control visually-hidden" type="text" name="gruposDono" value="@Html.Raw(ViewData["GruposDono"])" />
+            }
+
+            <input id="btnSubmit" class="btn btn-primary" style="display: flex; align-items: center; border-radius: 10px; font-size: 16px; font-weight: 600; padding: 5px 30px 5px 30px; margin-left: 20px; height: 38px" type="submit" value="Buscar" />
+        </div>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="gruposFilter" style="display: flex; align-items: center;">
+                <div class="grupoFilterChild" style="margin-left: 20px">
+                    @if (ViewData["GruposParticipo"] == null)
+                    {
+                        <a onclick="handleClick(event)" id="gruposParticipo" class="btn" style="border: solid 1px #ced4da; border-radius: 10px; font-size: 16px; font-weight: 400; padding: 5px 25px 5px 25px">Ver grupos em que participo</a>
+                    }
+                    @if (ViewData["GruposParticipo"] != null)
+                    {
+                        <a onclick="handleClick(event)" id="gruposParticipo" class="btn btn-primary" style="color: white; border: solid 1px #ced4da; border-radius: 10px; font-size: 16px; font-weight: 400; padding: 5px 25px 5px 25px">Ver grupos em que participo</a>
+                    }
+                </div>
+
+                <div class="grupoFilterChild" style="margin-left: 20px">
+                    @if (ViewData["GruposDono"] == null)
+                    {
+                        <a onclick="handleClick(event)" id="gruposDono" class="btn" style="border: solid 1px #ced4da; border-radius: 10px; font-size: 16px; font-weight: 400; padding: 5px 25px 5px 25px">Ver grupos em que administro</a>
+                    }
+                    @if (ViewData["GruposDono"] != null)
+                    {
+                        <a onclick="handleClick(event)" id="gruposDono" class="btn btn-primary" style="color: white; border: solid 1px #ced4da; border-radius: 10px; font-size: 16px; font-weight: 400; padding: 5px 25px 5px 25px">Ver grupos em que administro</a>
+                    }
+                </div>
+
+                <p>
+                    <a asp-action="Create" id="createGrupo" class="btn btn-primary btn-criar" style="border-radius: 10px; font-size: 16px; font-weight: 600; padding: 5px 25px 5px 25px">Criar novo grupo</a>
+                </p>
+            </div>
+        }
+    </form>
+</div>
+
+@if (TempData["ok"] != null)
+{
+    <script>
+        // Renderiza como string JS segura (mantém acentos corretos)
+        alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["ok"])));
+    </script>
+}
+
+<div class="container" style="margin-top: 50px">
+    <p style="font-size: 20px; text-align: center; margin-top: 60px">@Html.Raw(ViewData["Nulo"])</p>
+
+    <div id="cards-section" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <p><strong>Nome:</strong> @item.Nome</p>
+                    <p class="mb-1"><strong>Modalidade:</strong> @item.Modalidade</p>
+                    <p class="mb-1"><strong>Estado:</strong> @item.Estado</p>
+                    <p class="mb-0"><strong>Cidade:</strong> @item.Cidade</p>
+                </div>
+
+                <div class="card-footer bg-white border-0 d-flex justify-content-center gap-3">
+                    @{
+                        var ehDono = logged && item.UsuarioId.HasValue && item.UsuarioId.Value == uid;
+                        var meusGrupos = ViewBag.MeusGrupos as HashSet<int>;
+                        var jaParticipa = meusGrupos != null && meusGrupos.Contains(item.Id);
+                    }
+
+                    @if (ehDono)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary btn-custom">Editar</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-custom">Gerenciar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-custom">Excluir Grupo</a>
+                        <a href="@Url.Action("Index", "Eventos", new{grupoId=@item.Id})" class="btn btn-primary btn-custom">Eventos</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary btn-custom">Visualizar</a>
+
+                        var gruposLotados = ViewBag.GruposLotados as HashSet<int>;
+                        var lotado = gruposLotados != null && gruposLotados.Contains(item.Id);
+
+                        @if (jaParticipa)
+                        {
+                            @* ✅ Usuário já inscrito: mostra "Participando" (verde), Visualizar e Sair *@
+                                <a href="@Url.Action("Index", "Eventos", new { grupoId = @item.Id })" class="btn btn-primary btn-custom">Eventos</a>
+                            <button type="button" class="btn btn-success btn-custom" disabled>Participando</button>
+
+                            <form asp-action="Sair" asp-route-id="@item.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger btn-custom">Sair do grupo</button>
+                            </form>
+                        }
+                        else if (lotado)
+                        {
+                            @* Grupo lotado *@
+                            @if (item.ListaEspera)
+                            {
+                                var meusGruposFila = ViewBag.MeusGruposFila as HashSet<int>;
+                                var estaNaFila = meusGruposFila != null && meusGruposFila.Contains(item.Id);
+
+                                if (estaNaFila)
+                                {
+                                    @* ✅ Já está na fila: mostra botão para sair *@
+                                    <form asp-action="SairDaFila" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-custom">Sair da lista de espera</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    @* 🔸 Ainda não está na fila: pode entrar *@
+                                    <form asp-action="Participar" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="waitlist" value="true" />
+                                        <button type="submit" class="btn btn-warning btn-custom">Entrar na lista de espera</button>
+                                    </form>
+                                }
+                            }
+                            else
+                            {
+                                @* Lotado e sem fila *@
+                                <button type="button" class="btn btn-secondary btn-custom" disabled>Grupo lotado</button>
+                            }
+                        }
+                        else
+                        {
+                            @* Ainda há vagas: participar normalmente *@
+                            <form asp-action="Participar" asp-route-id="@item.Id" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-primary btn-custom">Participar</button>
+                            </form>
+                        }
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+</div>
+
+<style>
+    .btn-custom {
+        border-radius: 12px;
+        min-width: 130px; 
+        height: 30px; 
+        padding: 6px 12px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-align: center;
+        display: inline-flex; 
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background-color: #007bff !important;
+        border-color: #007bff !important;
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0069d9 !important;
+        border-color: #0062cc !important;
+    }
+
+    .btn-success {
+        background-color: #28a745 !important;
+        border-color: #28a745 !important;
+        color: #fff;
+    }
+
+    .btn-custom:disabled {
+        opacity: 1; 
+        cursor: default;
+    }
+
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+        width: 100%; /* ocupa toda a largura da coluna */
+        margin: 0; /* remove margens laterais manuais */
+    }
+
+    .card p {
+            margin-bottom: 4px;
+        }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        margin-left: 40px;
+    }
+
+    p {
+        margin-bottom: 20px;
+       
+    }
+
+    .btn-criar {
+        border-radius: 12px;
+        border-color: #000;
+        margin-top: 20px;
+        margin-left: 20px;
+    }
+
+    .observacao {
+        margin-left: 40px;
+        margin-bottom: 30px;
+        margin-right: 40px;
+    }
+
+    /* Permite quebrar linha se faltar espaço */
+    .card-footer {
+        flex-wrap: wrap;
+    }
+
+    /* Em telas pequenas (≤ 576px): empilha e deixa os botões com largura cheia */
+    @@media (max-width: 576px) {
+        .card-footer {
+            flex-direction: column;
+            align-items: stretch; /* os botões ocupam toda a largura do card */
+            gap: 8px; /* espaço vertical entre eles */
+        }
+
+        .card-footer .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    const estado = document.getElementById("estado")
+    
+    @if(ViewData["Estado"] != null){
+        <text>
+            const options = document.getElementsByClassName("option-estado")
+            const cidade = document.getElementById("cidade")
+
+            document.addEventListener("DOMContentLoaded", async () => {
+                const arrOptions = [...options]
+
+                arrOptions.forEach((element, index) => {
+                    if(element.value == "@ViewData["Estado"]") estado.selectedIndex = index
+                })
+
+                const result = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${estado.value}/municipios?orderBy=nome`)
+                const output = await result.json()
+
+                var cidadeHtml = `<option selected value="">Nenhuma</option>`
+                output.forEach((element, index) => {
+                    if('@Html.Raw(ViewData["Cidade"])' != null && element.nome == '@Html.Raw(ViewData["Cidade"])'){
+                        cidadeHtml += `<option selected value="${element.nome}">${element.nome}</option>`
+                    }
+                    else{
+                        cidadeHtml += `<option value="${element.nome}">${element.nome}</option>`
+                    }
+                })
+
+                cidade.innerHTML = cidadeHtml
+                cidade.disabled = false
+            })
+        </text>
+    }
+
+    const getCidades = async () => {
+        if(estado.value != "Selecione um estado" && estado.value != "Nenhum"){
+            const result = await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${estado.value}/municipios?orderBy=nome`)
+            const output = await result.json()
+
+            const cidade = document.getElementById("cidade")
+            var cidadesHtml
+
+            output.forEach((element, index) => {
+                if(index == 0){
+                    cidadesHtml += `
+                        <option value="Nenhuma">Nenhuma</option>
+                        <option value="${element.nome}">${element.nome}</option>
+                    `
+                }
+                else{
+                    cidadesHtml += `<option value="${element.nome}">${element.nome}</option>`
+                }
+            })
+
+            cidade.innerHTML = cidadesHtml
+            cidade.disabled = false
+        }
+    }
+
+    const handleClick = (e) => {
+        const inputDono = document.getElementById("gruposDonoInput")
+        const inputParticipo = document.getElementById("gruposParticipoInput")
+        const form = document.getElementById("filtro")
+
+        if(e.target.id == "gruposDono"){
+            if("@Html.Raw(ViewData["GruposDono"])" == ""){
+                inputDono.value = "Sim"
+                inputParticipo.value = ""
+                form.submit()
+            }
+            else{
+                inputDono.value = ""
+                inputParticipo.value = ""
+                form.submit()
+            }
+        }
+        else{
+            if("@Html.Raw(ViewData["GruposParticipo"])" == ""){
+                inputParticipo.value = "Sim"
+                inputDono.value = ""
+                form.submit()
+            }
+            else{
+                inputParticipo.value = ""
+                inputDono.value = ""
+                form.submit()
+            }
+        }
+    }
+
+    const changeInput = (e) => {
+        const section = document.getElementById("modalidade-section")
+        var htmlContent = ""
+
+        if(e.target.id == "changeText"){
+            htmlContent = `
+                <input class="form-control formComponents" placeholder="Pesquisar modalidade" name="modalidade" id="modalidade" type="text" />
+                
+                <div style="width: 100%">
+                    <p id="changeSelect" onclick="changeInput(event)" style="margin-left: 28px; color: #007bff; cursor: pointer">Voltar</p>
+                </div>
+            `
+            section.innerHTML = htmlContent
+        }
+        else{
+            htmlContent = `
+                <select class="form-control formComponents" id="modalidade" name="modalidade">
+                    <option selected disabled>Pesquisar modalidade</option>
+                    <option value="">Nenhuma</option>
+                    <option>Futebol</option>
+                    <option>Vôlei</option>
+                    <option>Futsal</option>
+                    <option>Basquete</option>
+                    <option>Natação</option>
+                    <option>Caminhada e Corrida</option>
+                    <option>Ciclismo</option>
+                    <option>Tênis de Mesa</option>
+                    <option>Musculação</option>
+                    <option>Surf</option>
+                    <option>Skate</option>
+                    <option>Judô</option>
+                    <option>Jiu-Jitsu</option>
+                    <option>Boxe</option>
+                    <option>Capoeira</option>
+                    <option>Handebol</option>
+                    <option>Vôlei de Praia</option>
+                    <option>Futevôlei</option>
+                    <option>Tênis</option>
+                    <option>Atletismo</option>
+                    <option>Ginástica Artística</option>
+                    <option>Ginástica Rítmica</option>
+                    <option>Taekwondo</option>
+                    <option>Karatê</option>
+                    <option>Mountain Bike</option>
+                    <option>Canoagem</option>
+                    <option>Remo</option>
+                    <option>Polo Aquático</option>
+                    <option>Halterofilismo</option>
+                    <option>Golfe</option>
+                    <option>Beisebol</option>
+                    <option>Softbol</option>
+                    <option>Futebol Americano</option>
+                    <option>Rugby</option>
+                    <option>Esgrima</option>
+                    <option>Tiro Esportivo</option>
+                    <option>Hipismo</option>
+                    <option>Badminton</option>
+                    <option>Squash</option>
+                    <option>Peteca</option>
+                    <option>Beach Tennis</option>
+                    <option>Padel</option>
+                    <option>Pesca Esportiva</option>
+                    <option>Triatlo</option>
+                    <option>Muay Thai</option>
+                    <option>Iatismo</option>
+                    <option>Automobilismo</option>
+                    <option>Motociclismo</option>
+                    <option>Breakdance</option>
+                    <option>Xadrez</option>
+                </select>
+
+                <div style="width: 100%">
+                    <p id="changeText" onclick="changeInput(event)" style="margin-left: 28px; color: #007bff; cursor: pointer">Não encontrou?</p>
+                </div>
+            `
+            section.innerHTML = htmlContent
+        }
+    }
+</script>

@@ -1,34 +1,35 @@
-# TÍTULO DO PROJETO
+# SportConnect
 
-`CURSO`
+`ANÁLISE E DESENVOLVIMENTO DE SISTEMAS`
 
-`DISCIPLINA`
+`Projeto: Desenvolvimento de uma Aplicação Interativa`
 
-`SEMESTRE`
+`2025/2 - Eixo 2 `
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O projeto consiste no desenvolvimento de um sistema com o propósito de conectar pessoas interessadas em praticar atividades físicas em grupo. O sistema permitirá que usuários criem ou participem de eventos de exercícios coletivos, como caminhadas, corridas e treinos funcionais, conforme suas preferências e disponibilidade. A finalidade é promover a prática regular de atividades físicas de forma colaborativa, incentivando a saúde, a motivação e a interação social.
 
 ## Integrantes
 
-* Nome completo do aluno 1
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Ayrton Caio Alves Dalcumune
+* Igor Roberto de Aguiar
+* Jean Nascimento de Souza
+* Livia Barboza dos Santos Coimbra
+* Rafael Miury de Souza
 
 ## Orientador
 
-* Nome completo do professor
+* José Wilson da Costa
 
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: https://seu-dominio.com/caminho
-* Status: online / instável / em manutenção (atualize conforme o caso)
-* Ambiente: produção / homologação
+* URL da aplicação: https://sportconnect11.com.br
+* Status: online
+* Ambiente: produção
 
 **Usuário(s) de teste (se houver):**
-* Login: usuario_teste
-* Senha: senha_teste
+* Login: teste@gmail.com
+* Senha: 123
 
 # Documentação
 

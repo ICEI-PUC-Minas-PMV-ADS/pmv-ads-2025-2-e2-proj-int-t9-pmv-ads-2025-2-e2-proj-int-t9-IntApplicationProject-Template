@@ -3,7 +3,11 @@
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
 
-Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
+O desenvolvimento do projeto SportConnect foi realizado de forma colaborativa por uma equipe de cinco integrantes, com foco em organização e comunicação contínua. As reuniões foram conduzidas pelo Microsoft Teams, enquanto o WhatsApp foi utilizado para trocas rápidas de informações e compartilhamento de documentos.
+
+Na etapa de planejamento, utilizamos o Figma para criar os wireframes da interface e as ferramentas Miro e Lucidchart para elaborar os diagramas e estruturar o sistema. O Git foi adotado como sistema de controle de versão e o GitHub como repositório para armazenamento e colaboração entre os membros.
+
+O ambiente escolhido para a codificação foi o Visual Studio Code (VS Code), que será integrado ao GitHub. Essa metodologia garantiu um processo organizado, colaborativo e flexível desde o planejamento até o início do desenvolvimento.
 
 ## Controle de Versão
 
@@ -39,7 +43,16 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+A equipe do projeto SportConnect adotou a metodologia Scrum para organizar as etapas de desenvolvimento e dividir as responsabilidades de forma clara entre os membros. Os papéis foram definidos da seguinte maneira:
+
+Rafael Miury - Product Owner.
+Responsável por definir a visão do produto, priorizar o backlog e garantir que o projeto atenda às necessidades do usuário e aos objetivos definidos.
+
+Ayrton Caio - Scrum Master.
+Responsável por orientar a equipe no uso correto do Scrum, remover impedimentos e assegurar que o fluxo de trabalho seja contínuo e eficiente.
+
+Igor Roberto, Jean Nascimento e Livia Barboza - Desenvolvedores. 
+Responsável pela implementação das funcionalidades, elaboração dos diagramas, prototipação da interface e codificação do sistema.
 
 > **Links Úteis**:
 > - [11 Passos Essenciais para Implantar Scrum no seu 
@@ -48,7 +61,11 @@ Apresente a divisão de papéis entre os membros do grupo.
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo poderá fazer uso de ferramentas on-line para acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
+A equipe seguiu a metodologia Scrum para organizar e acompanhar o desenvolvimento da aplicação. O trabalho foi dividido em sprints com objetivos específicos definidos no início de cada etapa. Em cada sprint, foram planejadas as tarefas prioritárias a serem executadas, sempre alinhadas ao backlog do produto.
+
+As reuniões de planejamento e acompanhamento foram realizadas pelo Microsoft Teams, e o progresso das atividades foi monitorado utilizando ferramentas como GitHub, PowerPoint e Excel, que auxiliaram na organização das tarefas e no controle do andamento do projeto. A comunicação contínua pelo WhatsApp garantiu agilidade nas tomadas de decisão e resolução de problemas.
+
+Semanalmente a equipe realizou revisões para avaliar os resultados obtidos, ajustar prioridades e planejar as próximas entregas. Esse processo cíclico permitiu uma evolução contínua do projeto, garantindo entregas parciais funcionais e facilitando melhorias ao longo do desenvolvimento.
  
 > **Links Úteis**:
 > - [Project management, made simple](https://github.com/features/project-management/)
@@ -60,9 +77,9 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- Editor de código: Visual Studio 2022
+- Ferramentas de comunicação: WhatsApp e Microsoft Teams 
+- Ferramentas de desenho de tela (_wireframing_): Figma, Miro e Lucidchart
 
 O editor de código foi escolhido porque ele possui uma integração com o
 sistema de versão. As ferramentas de comunicação utilizadas possuem
